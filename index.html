@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Chat Agent</title>
+  <style>
+    /* Overall page styling */
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f0f4f8, #cfd9e6);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    h1 {
+      margin-top: 30px;
+      color: #2c3e50;
+      text-shadow: 1px 1px 2px #ecf0f1;
+    }
+	
+	h5 {
+	font-weight:none;
+	}
+
+    hr {
+      width: 80%;
+      border: 0;
+      border-top: 2px solid #2980b9;
+      margin-bottom: 20px;
+    }
+
+    /* Username input */
+    #usernameContainer {
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    #username {
+      padding: 10px 15px;
+      width: 300px;
+      font-size: 16px;
+      border-radius: 25px;
+      border: 1px solid #2980b9;
+      outline: none;
+      transition: all 0.2s ease-in-out;
+    }
+
+    #username:focus {
+      box-shadow: 0 0 5px #2980b9;
+      border-color: #2980b9;
+    }
+
+    /* Chat container */
+    #chatContainer {
+      display: flex;
+      flex-direction: column;
+      width: 80%;
+      max-width: 600px;
+      height: 400px;
+      border-radius: 15px;
+      background-color: #ecf0f1;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+      padding: 15px;
+      overflow-y: scroll;
+      margin-bottom: 20px;
+    }
+
+    /* Chat bubbles */
+    .message {
+      margin: 5px 0;
+      padding: 10px 15px;
+      border-radius: 20px;
+      max-width: 75%;
+      word-wrap: break-word;
+      opacity: 0;
+      transform: translateX(50px);
+      animation: slideIn 0.3s forwards;
+    }
+
+    @keyframes slideIn {
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .userMessage {
+      background-color: #3498db;
+      color: white;
+      align-self: flex-end;
+      border-bottom-right-radius: 0;
+    }
+
+    .agentMessage {
+      background-color: #2ecc71;
+      color: white;
+      align-self: flex-start;
+      border-bottom-left-radius: 0;
+      transform: translateX(-50px);
+    }
+
+    .agentMessage.slide-in {
+      animation: slideAgent 0.3s forwards;
+    }
+
+    @keyframes slideAgent {
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* Input container */
+    #inputContainer {
+      display: flex;
+      width: 80%;
+      max-width: 600px;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    #userInput {
+      flex: 1;
+      padding: 10px 15px;
+      border-radius: 25px;
+      border: 1px solid #2980b9;
+      outline: none;
+      font-size: 16px;
+      transition: all 0.2s ease-in-out;
+    }
+
+    #userInput:focus {
+      box-shadow: 0 0 5px #2980b9;
+      border-color: #2980b9;
+    }
+
+    /* Stylish button */
+    #sendBtn {
+      padding: 10px 25px;
+      background: linear-gradient(45deg, #2980b9, #6dd5fa);
+      border: none;
+      border-radius: 25px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #sendBtn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Welcome! Chat with AI Agent!</h1>
+  <hr>
+
+  <!-- Username input -->
+  <div id="usernameContainer">
+    <input id="username" type="text" placeholder="Enter your name" />
+  </div>
+
+  <!-- Chat messages -->
+  <div id="chatContainer"></div>
+
+  <!-- Message input -->
+  <div id="inputContainer">
+    <input id="userInput" type="text" placeholder="Type your message..." />
+    <button id="sendBtn" onclick="sendMessage()">Send</button>
+  </div>
+
+  <script>
+    async function sendMessage() {
+      const usernameInput = document.getElementById("username");
+      const username = usernameInput.value || "You";
+      const messageInput = document.getElementById("userInput");
+      const message = messageInput.value.trim();
+      if (!message) return; // do not send empty messages
+
+      // Display user message
+      const chatContainer = document.getElementById("chatContainer");
+      const userMsgDiv = document.createElement("div");
+      userMsgDiv.className = "message userMessage";
+      userMsgDiv.innerHTML = `<b>${username}:</b> ${message}`;
+      chatContainer.appendChild(userMsgDiv);
+
+      // Clear input
+      messageInput.value = "";
+
+      // Scroll to bottom
+      chatContainer.scrollTop = chatContainer.scrollHeight;
+
+      // Send to backend
+      try {
+        const response = await fetch(`/chat?message=${encodeURIComponent(message)}`);
+        const data = await response.json();
+
+        // Display agent response
+        const agentMsgDiv = document.createElement("div");
+        agentMsgDiv.className = "message agentMessage slide-in";
+        agentMsgDiv.innerHTML = `<b>Agent:</b> ${data.response}`;
+        chatContainer.appendChild(agentMsgDiv);
+
+        // Scroll again
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+      } catch (error) {
+        console.error("Error:", error);
+      }
+    }
+
+    // Optional: allow Enter key to send message
+    document.getElementById("userInput").addEventListener("keypress", function(e){
+      if(e.key === "Enter") sendMessage();
+    });
+  </script>
+
+<hr>
+<h5 align="center" style="font-weight:none">Project by: Daniel Chakravarthy</h5>
+
+</body>
+</html>
