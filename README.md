@@ -11,7 +11,7 @@ https://chatbot-yud5.onrender.com
 Project Overview:
 
 This project demonstrates how to build and deploy a full-stack AI chatbot application using modern backend and cloud deployment practices.
-
+```
 Key Features:
 
 •	Real-time AI-powered conversational interface
@@ -23,6 +23,8 @@ Key Features:
 •	Clean, animated frontend UI
 •	Error handling for API failures
 
+```
+```
 System Architecture:
 
 User Browser
@@ -41,12 +43,17 @@ Response Returned to Frontend
 
 AI Integration:
 
+```
+```
 The chatbot communicates with a hosted LLM via:
 •	Provider: Hugging Face
 •	Endpoint: https://router.huggingface.co/v1/chat/completions
 •	Model: openai/gpt-oss-120b:groq
 The backend formats structured chat messages and sends them to the API using a secure Bearer token.
+```
 
+
+```
 Project Structure:
 
 ├── main.py               # Main FastAPI application & AI integration
@@ -57,6 +64,8 @@ Project Structure:
 ├── docker-compose.yml    # Multi-service container configuration
 └── README.md             # Project documentation
 
+```
+```
 File Breakdown:
 
 main.py
@@ -160,14 +169,12 @@ Future Improvements:
 •	Improve UI with React or Vue
 •	Add logging & monitoring
 
-Author:
+```
 
-Daniel Chakravarthy
-
-AI & Backend Developer
-
+```
 Project: AI Agent Chatbot
 
 License:
 
 This project is open-source and available under the MIT License.
+```
